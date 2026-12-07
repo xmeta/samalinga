@@ -1,0 +1,138 @@
+[
+  {
+    "text": "mi ama tu.",
+    "gloss_ja": "私はあなたを愛する。"
+  },
+  {
+    "text": "mi sana.",
+    "gloss_ja": "私は健康である。"
+  },
+  {
+    "text": "mi manu.",
+    "gloss_ja": "私は人間である。"
+  },
+  {
+    "text": "ta kitabu.",
+    "gloss_ja": "それは本である。"
+  },
+  {
+    "text": "ta hao.",
+    "gloss_ja": "それは良い。"
+  },
+  {
+    "text": "mi biba lo pani.",
+    "gloss_ja": "私は水を飲む。"
+  },
+  {
+    "text": "mi dona lo kitabu tu.",
+    "gloss_ja": "私はあなたに本を与える。"
+  },
+  {
+    "text": "mi dona ri tu re lo kitabu.",
+    "gloss_ja": "同上（項番号付き）"
+  },
+  {
+    "text": "go dona ra mi re lo kitabu ri tu.",
+    "gloss_ja": "同上（述語先行）"
+  },
+  {
+    "text": "mi pa ama tu.",
+    "gloss_ja": "私はあなたを愛していた。"
+  },
+  {
+    "text": "mi na ama tu.",
+    "gloss_ja": "私は今あなたを愛している。"
+  },
+  {
+    "text": "mi fu ama tu.",
+    "gloss_ja": "私は将来あなたを愛するだろう。"
+  },
+  {
+    "text": "mi no ama tu.",
+    "gloss_ja": "私はあなたを愛していない。"
+  },
+  {
+    "text": "ka tu ama mi.",
+    "gloss_ja": "あなたは私を愛していますか。"
+  },
+  {
+    "text": "pe tu soma lo kitabu.",
+    "gloss_ja": "本を読んでください。"
+  },
+  {
+    "text": "an za ke si ke za manu ki ke za biyo ki ki.",
+    "gloss_ja": "すべての人間は生物である。"
+  },
+  {
+    "text": "en za ke e ke za manu ki ke za sana ki ki.",
+    "gloss_ja": "健康な人間が存在する。"
+  },
+  {
+    "text": "mi sabi ke tu sana ki.",
+    "gloss_ja": "私はあなたが健康であると知っている。"
+  },
+  {
+    "text": "mi yau ke tu biba lo pani ki.",
+    "gloss_ja": "あなたが水を飲むことを望む。"
+  },
+  {
+    "text": "mi ma sana tu.",
+    "gloss_ja": "私はあなたを健康にする。"
+  },
+  {
+    "text": "mi sana jo manu.",
+    "gloss_ja": "私は健康な人間である。"
+  },
+  {
+    "text": "en za ke e ke za kitabu ki ke mi dona za tu ki ki.",
+    "gloss_ja": "私があなたに与える本が少なくとも一冊存在する。"
+  },
+  {
+    "text": "se ta sana.",
+    "gloss_ja": "直接観測に基づく健康の主張。"
+  },
+  {
+    "text": "du ta sana.",
+    "gloss_ja": "推論に基づく健康の主張。"
+  },
+  {
+    "text": "ha ta sana.",
+    "gloss_ja": "健康という仮説。"
+  },
+  {
+    "text": "ka tu sana.",
+    "gloss_ja": "元気ですか？"
+  },
+  {
+    "text": "ka tu suki lo cai.",
+    "gloss_ja": "お茶は好きですか？"
+  },
+  {
+    "text": "mi suki lo cai.",
+    "gloss_ja": "お茶が好きです。"
+  },
+  {
+    "text": "mi fu dona lo cai tu.",
+    "gloss_ja": "あなたにお茶をあげます。"
+  },
+  {
+    "text": "mi dona ri tu.",
+    "gloss_ja": "私はあなたに何かを与える（対象未指定）。"
+  },
+  {
+    "text": "mi mira la \"Alice\".",
+    "gloss_ja": "私はAliceを見る。"
+  },
+  {
+    "text": "mi pa no ama tu.",
+    "gloss_ja": "過去の否定。"
+  },
+  {
+    "text": "no ke pa ke mi ama tu ki ki.",
+    "gloss_ja": "過去命題全体の否定。"
+  },
+  {
+    "text": "en za ke an ze ke za ama ze ki ki.",
+    "gloss_ja": "誰かが全員を愛する。"
+  }
+]
