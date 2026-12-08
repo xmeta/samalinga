@@ -66,6 +66,7 @@ function ast(n,kind,env=[],depth=0){
   }
   if(op==="relation"){
     const [id,...args]=a;
+    if(typeof id!=="string")fail("meaning","relation id must be string");
     if(!Object.hasOwn(relationArity,id)||args.length!==relationArity[id])fail("meaning","relation id/arity "+id);
     args.forEach((v,i)=>rec(v,i===1&&["know","desire"].includes(id)?"proposition":"term"));return;
   }
@@ -75,7 +76,7 @@ function ast(n,kind,env=[],depth=0){
   if(op==="exactly"){len(3);if(!Number.isSafeInteger(a[0])||a[0]<0||!nonempty(a[1]))fail("meaning","invalid cardinality/binder");rec(a[2],"formula",[...env,a[1]]);return;}
   if(op==="probability"){len(2);if(!Number.isFinite(a[0])||a[0]<0||a[0]>1)fail("meaning","invalid probability");rec(a[1]);return;}
   if(op==="evidence"){len(2);if(!evidence.has(a[0]))fail("meaning","invalid evidence");rec(a[1]);return;}
-  if(op==="cause_entity"){len(3);rec(a[0],"term");rec(a[1],"term");if(!Object.hasOwn(relationArity,a[2])||relationArity[a[2]]!==1)fail("meaning","invalid causation predicate");return;}
+  if(op==="cause_entity"){len(3);rec(a[0],"term");rec(a[1],"term");if(typeof a[2]!=="string"||!Object.hasOwn(relationArity,a[2])||relationArity[a[2]]!==1)fail("meaning","invalid causation predicate");return;}
   fail("meaning","unknown formula "+op);
 }
 export function validateTasks(d){

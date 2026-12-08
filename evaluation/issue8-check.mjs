@@ -38,6 +38,36 @@ bad("manifest language role",ctx.manifest,m=>m.languages[1].role="target",M);
 
 const complete=syntheticRun(ctx), missing=syntheticRun(ctx,"missing"), empty=syntheticRun(ctx,"empty_common");
 const R=r=>validateRun(r,ctx);
+// Review 6232973889: property-key coercion must not bypass the typed AST contract.
+// Use both public validation entrypoints; require the intended rejection reason.
+const malformedIds=[
+  ["relation array id",["relation",["healthy"],["ref","speaker"]],/relation id must be string/],
+  ["know array id bypass",["relation",["know"],["ref","speaker"],["ref","third"]],/relation id must be string/],
+  ["causation array id",["cause_entity",["ref","speaker"],["ref","addressee"],["healthy"]],/invalid causation predicate/],
+  ["relation object id",["relation",{},["ref","speaker"]],/relation id must be string/],
+  ["relation numeric id",["relation",1,["ref","speaker"]],/relation id must be string/],
+  ["relation null id",["relation",null,["ref","speaker"]],/relation id must be string/],
+  ["causation numeric id",["cause_entity",["ref","speaker"],["ref","addressee"],1],/invalid causation predicate/],
+  ["causation null id",["cause_entity",["ref","speaker"],["ref","addressee"],null],/invalid causation predicate/],
+  ["string know wrong argument",["relation","know",["ref","speaker"],["ref","third"]],/expected proposition/]
+];
+function withAnswer(meaning){
+  const r=structuredClone(complete),x=r.records.find(x=>x.status==="answered");
+  x.answer=structuredClone(meaning);return r;
+}
+for(const [name,meaning,reason] of malformedIds){
+  test("task rejects "+name,()=>{const d=structuredClone(dataset);d.tasks[0].meaning=meaning;assert.throws(()=>validateTasks(d),reason);});
+  test("run rejects "+name,()=>assert.throws(()=>R(withAnswer(meaning)),reason));
+}
+const validIdControls=[
+  ["dev-daily-05",["relation","healthy",["ref","speaker"]]],
+  ["dev-arguments_reference-15",["relation","know",["ref","speaker"],["proposition",["relation","healthy",["ref","addressee"]]]]],
+  ["dev-causality_evidence-07",["cause_entity",["ref","speaker"],["ref","addressee"],"healthy"]]
+];
+for(const [id,meaning] of validIdControls){
+  test("task accepts string id "+id,()=>{const d=structuredClone(dataset),t=d.tasks.find(t=>t.id===id);assert.deepEqual(t.meaning,meaning);assert.equal(validateTasks(d).length,96);});
+  test("run accepts string id "+id,()=>assert.equal(R(withAnswer(meaning)).size,576));
+}
 test("576 cells",()=>assert.equal(R(complete).size,576));
 bad("run external scope",complete,r=>r.scope="real",R);
 bad("run wrong hash",complete,r=>r.manifest_sha256="0".repeat(64),R);
