@@ -19,4 +19,7 @@ tense       = "pa" | "na" | "fu" ;
 mood        = "ka" | "pe" ;
 evidence    = "se" | "he" | "du" | "te" | "ha" | "ne" ;
 pronoun     = "mi" | "tu" | "ta" | "nu" | "li" ;
-(* root = registered lexical root; name = nonempty JSON string *)
+(* root = registered lexical root; name = JSON string satisfying phonology.md.
+   Reference implementation resource admission: both input and canonical output
+   <= 16384 UTF-16 code units; maximum AST formula depth 128 (root = 1),
+   including implicit unary nodes and proposition arguments. See semantics.md. *)

@@ -1,8 +1,12 @@
 import {readFileSync} from "node:fs";
-const roots=JSON.parse(readFileSync(new URL("../lexicon/roots.json",import.meta.url),"utf8"));
-const particles=JSON.parse(readFileSync(new URL("../lexicon/particles.json",import.meta.url),"utf8"));
+import {generate} from "../generator/index.mjs";
+import {strictJson,validateLexicon} from "../lexicon/validate.mjs";
+const MAX_LENGTH=16384, MAX_FORMULA_DEPTH=128;
+const roots=strictJson(readFileSync(new URL("../lexicon/roots.json",import.meta.url),"utf8"));
+const particles=strictJson(readFileSync(new URL("../lexicon/particles.json",import.meta.url),"utf8"));
+validateLexicon(roots,particles);
 function parse(input, roots, particles) {
-  if(typeof input!=="string" || input.length>16384) throw Error("Invalid input size/type");
+  if(typeof input!=="string" || input.length>MAX_LENGTH) throw Error("Invalid input size/type");
   const tokens=[]; let i=0;
   while(i<input.length){
     if(/\s/u.test(input[i])){i++;continue;}
@@ -30,7 +34,7 @@ function parse(input, roots, particles) {
     if(cat("variable")){const id=tokens[p++];if(!bound.includes(id))fail("Unbound variable "+id);return {kind:"variable",id};}
     if(peek()==="ho"){p++;return {kind:"unspecified"};}
     if(peek()==="lo"){p++;const a=pred();if(a.types.length!==1||a.types[0]!=="entity")fail("lo requires unary entity predicate");return {kind:"reference",predicate:a.node};}
-    if(peek()==="la"){p++;if(!peek()?.startsWith('"'))fail("Expected quoted name");const value=JSON.parse(tokens[p++]);if(!value.trim()||/[\u0000-\u001f]/u.test(value))fail("Invalid name");return {kind:"name",value};}
+    if(peek()==="la"){p++;if(!peek()?.startsWith('"'))fail("Expected quoted name");const value=JSON.parse(tokens[p++]);if(!value.trim()||/[\p{Cc}\p{Cs}]/u.test(value))fail("Invalid name");return {kind:"name",value};}
     if(peek()==="ke")return {kind:"proposition",formula:group(bound)};
     fail("Expected term");
   }
@@ -53,7 +57,7 @@ function parse(input, roots, particles) {
     return value;
   }
   function formula(bound){
-    if(++depth>128)fail("Nesting limit exceeded");
+    if(++depth>MAX_FORMULA_DEPTH)fail("Surface nesting limit exceeded");
     let v;
     if(cat("binary")){const op=tokens[p++];v={kind:"binary",op,left:group(bound),right:group(bound)};}
     else if(cat("quantifier")){const op=tokens[p++];if(!cat("variable"))fail("Expected variable");const variable=tokens[p++];v={kind:"quantifier",op,variable,formula:group([...bound,variable])};}
@@ -66,6 +70,17 @@ function parse(input, roots, particles) {
   const value=formula([]);
   if(peek()===".")p++;
   if(p!==tokens.length)fail("Unexpected trailing token");
-  return {kind:"sentence",mood,evidence,formula:value};
+  // Count actual formula nodes along each path, including implicit tense/NOT
+  // wrappers and proposition-valued arguments. Predicate chains are separate.
+  function checkDepth(f,d){
+    if(d>MAX_FORMULA_DEPTH)fail("AST formula depth limit exceeded");
+    if(f.kind==="binary"){checkDepth(f.left,d+1);checkDepth(f.right,d+1);}
+    else if(f.kind==="unary"||f.kind==="quantifier")checkDepth(f.formula,d+1);
+    else for(const a of f.args)if(a.kind==="proposition")checkDepth(a.formula,d+1);
+  }
+  checkDepth(value,1);
+  const ast={kind:"sentence",mood,evidence,formula:value};
+  if(generate(ast).length>MAX_LENGTH)fail("Canonical output size limit exceeded");
+  return ast;
 }
 export const parseSentence=input=>parse(input,roots,particles);
