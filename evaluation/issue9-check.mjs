@@ -6,13 +6,19 @@ import {isDeepStrictEqual as equal} from "node:util";
 import {parseSentence as parse} from "../parser/index.mjs";
 import {generate} from "../generator/index.mjs";
 import {compileGrammar,analyze,recognize} from "./grammar-ll1.mjs";
+import {parseReference,ReferenceRejection} from "./reference-parser.mjs";
+import {boundaryPilot} from "./reference-boundaries.mjs";
+import {dev96Pilot} from "./dev96-structural-pilot.mjs";
 
 const COUNT=10000, SEED=0x53414d39;
 const paths=[
   "specification/grammar.ebnf","lexicon/roots.json","lexicon/particles.json",
   "lexicon/validate.mjs","parser/index.mjs","generator/index.mjs",
   "evaluation/grammar-ll1.mjs","evaluation/issue9-check.mjs","evaluation/issue9.md",
-  ".github/workflows/issue9.yml"
+  ".github/workflows/issue9.yml","evaluation/reference-parser.mjs",
+  "evaluation/reference-boundaries.mjs","evaluation/dev96-structural-pilot.mjs",
+  "evaluation/meaning-ir.mjs","evaluation/issue8.mjs","evaluation/dev96.json",
+  "evaluation/issue8-manifest.json","specification/semantics.md","specification/phonology.md"
 ];
 const bytes=Object.fromEntries(paths.map(p=>[p,readFileSync(new URL("../"+p,import.meta.url))]));
 const roots=JSON.parse(bytes["lexicon/roots.json"].toString("utf8"));
@@ -189,6 +195,14 @@ const mutationFamilies=[
   "unbound_variable","duplicate_slot","slot_out_of_range","entity_in_proposition_slot",
   "proposition_in_entity_slot","nonunary_join","nested_causative","invalid_decoded_name"
 ];
+const referenceReasons={
+  unknown_root:"syntax",invalid_character:"lexical",missing_boundary:"boundary",
+  missing_group_close:"syntax",extra_period:"syntax",go_missing_tag:"syntax",
+  duplicate_sentence_marker:"syntax",missing_quoted_name:"syntax",
+  unbound_variable:"free_variable",duplicate_slot:"duplicate_slot",slot_out_of_range:"arity",
+  entity_in_proposition_slot:"argument_type",proposition_in_entity_slot:"argument_type",
+  nonunary_join:"join_type",nested_causative:"cause_type",invalid_decoded_name:"name"
+};
 function mutation(i){
   const family=mutationFamilies[i%mutationFamilies.length], j=Math.floor(i/mutationFamilies.length);
   const a='la "m'+String(i).padStart(5,"0")+'"';
@@ -252,6 +266,7 @@ const rootCoverage=new Map(rootIds.map(id=>[id,0]));
 const syntaxCounts={generated_surfaces_accepted:0,generated_canonical_accepted:0,mutation_bases_accepted:0,
   mutants_lexical_rejected:0,mutants_syntax_rejected_after_lexical:0,mutants_abstract_syntax_accepted:0};
 let generatedPass=0,mutantPass=0;
+const typedCounts={generated_surfaces_matched:0,generated_canonical_matched:0,mutation_bases_matched:0,mutants_rejected:0};
 function check(condition,message){if(!condition)throw Error(message);}
 function collectRoots(n){
   if(n&&typeof n==="object"){
@@ -265,28 +280,32 @@ for(let i=0;i<COUNT;i++){
   record(generatedHash,{i,...x});
   shapes.add(JSON.stringify(x.ast,(k,v)=>k==="value"?"<NAME>":v));
   collectRoots(x.ast);
-  let observed=null,canonical=null,reparsed=null,observedSyntax=null,canonicalSyntax=null;
+  let observed=null,canonical=null,reparsed=null,observedSyntax=null,canonicalSyntax=null,referenceAst=null,referenceCanonical=null;
   try{
     check(!generatedSeen.has(x.surface),"duplicate generated surface");generatedSeen.add(x.surface);
     observedSyntax=syntax(x.surface);check(observedSyntax.lexical&&observedSyntax.syntax,"independent syntax rejected generated surface");syntaxCounts.generated_surfaces_accepted++;
     canonicalSyntax=syntax(x.canonical);check(canonicalSyntax.lexical&&canonicalSyntax.syntax,"independent syntax rejected expected canonical");syntaxCounts.generated_canonical_accepted++;
     observed=parse(x.surface);check(equal(observed,x.ast),"runtime AST differs from constructed oracle");
+    referenceAst=parseReference(x.surface);check(equal(referenceAst,x.ast),"reference AST differs from constructed oracle");typedCounts.generated_surfaces_matched++;
     canonical=generate(observed);check(canonical===x.canonical,"generator differs from constructed canonical");
     reparsed=parse(canonical);check(equal(reparsed,x.ast),"canonical reparse differs from oracle");
+    referenceCanonical=parseReference(canonical);check(equal(referenceCanonical,x.ast),"reference canonical AST differs from constructed oracle");typedCounts.generated_canonical_matched++;
     generatedPass++;generatedStats[x.family].passed++;
   }catch(e){failures.push({kind:"generated",index:i,family:x.family,input:x.surface,expected_ast:x.ast,expected_canonical:x.canonical,
-    observed_ast:observed,observed_canonical:canonical,observed_reparse:reparsed,observed_syntax:observedSyntax,canonical_syntax:canonicalSyntax,error:String(e.message)});}
+    observed_ast:observed,observed_canonical:canonical,observed_reparse:reparsed,observed_syntax:observedSyntax,canonical_syntax:canonicalSyntax,
+    reference_ast:referenceAst,reference_canonical_ast:referenceCanonical,error:String(e.message)});}
 }
 for(let i=0;i<COUNT;i++){
   const x=mutation(i);mutationStats[x.family].total++;record(mutationHash,{i,...x});
   mutationShapes.add(x.mutant.replace(/"m[0-9]{5}"/g,'"<NAME>"'));
-  let observedSyntax=null,acceptedAst=null,runtimeError=null;
+  let observedSyntax=null,acceptedAst=null,runtimeError=null,referenceBase=null,referenceAccepted=null,referenceDiagnostic=null;
   try{
     check(x.base!==x.mutant,"mutation did not change input");
     check(!baseSeen.has(x.base),"duplicate mutation base");baseSeen.add(x.base);
     check(!mutationSeen.has(x.mutant),"duplicate mutant");mutationSeen.add(x.mutant);
     const b=syntax(x.base);check(b.lexical&&b.syntax,"independent syntax rejected mutation base");syntaxCounts.mutation_bases_accepted++;
     const baseAst=parse(x.base);
+    referenceBase=parseReference(x.base);check(equal(referenceBase,baseAst),"reference mutation base AST differs");typedCounts.mutation_bases_matched++;
     check(equal(parse(generate(baseAst)),baseAst),"mutation base roundtrip failed");
     const m=observedSyntax=syntax(x.mutant);
     check(m.lexical===x.lexical&&m.syntax===x.abstract,"independent syntax classification differs from expected");
@@ -298,13 +317,38 @@ for(let i=0;i<COUNT;i++){
     const locationPrefix=x.reason+(x.lexical?" at token ":" at ");
     check(error?.constructor===Error&&error.message.startsWith(locationPrefix)&&/^[0-9]+$/.test(error.message.slice(locationPrefix.length)),
       error?"unexpected rejection: "+error.name+": "+error.message:"runtime accepted invalid mutant");
+    let referenceError=null;
+    try{referenceAccepted=parseReference(x.mutant);}catch(e){referenceError=e;referenceDiagnostic={name:e.name,message:e.message,code:e.code??null};}
+    check(referenceError instanceof ReferenceRejection&&referenceError.code===referenceReasons[x.family],
+      referenceError?"reference unexpected rejection: "+referenceError.message:"reference accepted invalid mutant");
+    typedCounts.mutants_rejected++;
     mutantPass++;mutationStats[x.family].passed++;
-  }catch(e){failures.push({kind:"mutant",index:i,...x,observed_syntax:observedSyntax,accepted_ast:acceptedAst,runtime_error:runtimeError,error:String(e.message)});}
+  }catch(e){failures.push({kind:"mutant",index:i,...x,observed_syntax:observedSyntax,accepted_ast:acceptedAst,runtime_error:runtimeError,
+    reference_base_ast:referenceBase,reference_accepted_ast:referenceAccepted,reference_error:referenceDiagnostic,error:String(e.message)});}
 }
 const coverageOk=rootIds.every(id=>rootCoverage.get(id)>0)&&Object.values(generatedStats).every(x=>x.total===1000)&&Object.values(mutationStats).every(x=>x.total===625);
 if(!coverageOk)failures.push({kind:"coverage",error:"family or root coverage mismatch"});
+const boundaries=boundaryPilot(),dev96=dev96Pilot();
+for(const row of boundaries.rows.filter(r=>!r.passed))failures.push({kind:"reference_boundary",...row});
+for(const row of dev96.rows.filter(r=>["error","mismatch"].includes(r.status)))failures.push({kind:"dev96_projection",...row});
+// Frozen development projection scope, separately enumerated from the renderer.
+// A new mapping or changed dataset requires an explicit reviewed scope update.
+const expectedOutside={
+  "dev-arguments_reference-09":"unmapped:ship",
+  "dev-quantification_scope-16":"formula:exactly",
+  "dev-tense_modality-12":"formula:possible","dev-tense_modality-13":"formula:necessary",
+  "dev-tense_modality-14":"formula:obligatory","dev-tense_modality-15":"formula:permitted",
+  "dev-tense_modality-16":"formula:possible",
+  "dev-causality_evidence-07":"formula:cause_entity","dev-causality_evidence-08":"formula:cause_entity",
+  "dev-causality_evidence-09":"formula:cause_event","dev-causality_evidence-11":"formula:cause_entity",
+  "dev-causality_evidence-14":"formula:cause_event","dev-causality_evidence-15":"formula:evidence",
+  "dev-causality_evidence-16":"formula:probability"
+};
+const actualOutside=Object.fromEntries(dev96.rows.filter(r=>r.status==="outside_current_projection").map(r=>[r.id,r.reason]));
+if(dev96.all.total!==96||!equal(actualOutside,expectedOutside)||dev96.all.structural_match!==82)
+  failures.push({kind:"dev96_scope",expected_outside:expectedOutside,observed_outside:actualOutside});
 const report={
-  schema:"samalinga-issue9-public-differential-v1",scope:"public_synthetic_development_only",
+  schema:"samalinga-issue9-public-differential-v2",scope:"public_synthetic_development_only",
   checked_out_commit:process.env.GITHUB_SHA??null,node_version:process.version,seed:SEED,
   source_sha256:Object.fromEntries(paths.map(p=>[p,sha(bytes[p])])),
   grammar:{rules:grammar.rules,productions:grammar.productions,conflicts:grammar.conflicts,nonconsuming_cycles:grammar.cycles,unproductive:grammar.unproductive},
@@ -312,12 +356,14 @@ const report={
     oracle:"constructed expected AST and canonical text, independent of parser/generator",cases_sha256:generatedHash.digest("hex"),families:generatedStats,root_occurrences:Object.fromEntries(rootCoverage)},
   mutated:{total:COUNT,passed:mutantPass,unique_mutants:mutationSeen.size,unique_valid_bases:baseSeen.size,distinct_mutants_ignoring_anchor_names:mutationShapes.size,
     oracle:"predetermined invalid edit, lexical/syntax classification and runtime rejection reason",cases_sha256:mutationHash.digest("hex"),families:mutationStats},
-  independent_abstract_syntax:syntaxCounts,failures,
+  independent_abstract_syntax:syntaxCounts,independent_typed_parser:typedCounts,reference_boundaries:boundaries,
+  dev96_structural_pilot:dev96,failures,
   comparative_superiority:"not_evaluated",independent_holdout:"not_accessed",
   limitations:[
     "Finite public synthetic implementation tests, not a proof of all legal inputs.",
-    "Independent EBNF recognizer covers abstract lexical syntax only; not a second full typed semantic parser.",
+    "EBNF recognizer covers abstract syntax; independent table-driven typed parser compares AST and resource admission. Neither is a truth evaluator.",
     "Constructed ASTs are development oracles, not independently adjudicated multilingual semantic gold.",
+    "dev96 mapping is a developer-authored structural pilot: 96 tasks remain in the denominator, and outside-projection is not linguistic impossibility.",
     "Unique generated inputs include distinct synthetic names; structural diversity is separately reported.",
     "Negative mutations test specified failures, not naturally occurring error prevalence.",
     "Mutations vary roots, arguments and surrounding formulas; distinct name-masked mutants are counted separately.",
