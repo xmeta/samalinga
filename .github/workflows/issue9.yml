@@ -1,0 +1,31 @@
+name: Issue 9 public differential tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-differential:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run generated and mutated cases
+        run: |
+          mkdir -p evaluation-output
+          set -o pipefail
+          node evaluation/issue9-check.mjs | tee evaluation-output/issue9.json
+      - name: Publish public differential evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-issue9-differential
+          path: evaluation-output/issue9.json
+          if-no-files-found: warn
+          retention-days: 30
