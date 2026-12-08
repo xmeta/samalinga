@@ -1,0 +1,31 @@
+name: Experimental candidate surface v2 checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate-v2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check candidate v2
+        run: |
+          mkdir -p evaluation-output
+          set -o pipefail
+          node evaluation/candidate-v2-check.mjs | tee evaluation-output/candidate-v2.json
+      - name: Publish candidate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-candidate-v2
+          path: evaluation-output/candidate-v2.json
+          if-no-files-found: warn
+          retention-days: 30
