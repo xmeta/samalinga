@@ -1,0 +1,212 @@
+{
+  "mi": {
+    "id": "mi",
+    "category": "pronoun",
+    "gloss_ja": "私"
+  },
+  "tu": {
+    "id": "tu",
+    "category": "pronoun",
+    "gloss_ja": "あなた"
+  },
+  "ta": {
+    "id": "ta",
+    "category": "pronoun",
+    "gloss_ja": "第三者・それ"
+  },
+  "nu": {
+    "id": "nu",
+    "category": "pronoun",
+    "gloss_ja": "私たち"
+  },
+  "li": {
+    "id": "li",
+    "category": "pronoun",
+    "gloss_ja": "彼ら・それら"
+  },
+  "pa": {
+    "id": "pa",
+    "category": "tense",
+    "gloss_ja": "過去"
+  },
+  "na": {
+    "id": "na",
+    "category": "tense",
+    "gloss_ja": "現在"
+  },
+  "fu": {
+    "id": "fu",
+    "category": "tense",
+    "gloss_ja": "未来"
+  },
+  "no": {
+    "id": "no",
+    "category": "negation",
+    "gloss_ja": "否定"
+  },
+  "ka": {
+    "id": "ka",
+    "category": "mood",
+    "gloss_ja": "真偽疑問"
+  },
+  "pe": {
+    "id": "pe",
+    "category": "mood",
+    "gloss_ja": "依頼"
+  },
+  "lo": {
+    "id": "lo",
+    "category": "reference",
+    "gloss_ja": "文脈上の対象"
+  },
+  "la": {
+    "id": "la",
+    "category": "reference",
+    "gloss_ja": "固有名"
+  },
+  "ke": {
+    "id": "ke",
+    "category": "group",
+    "gloss_ja": "節開始"
+  },
+  "ki": {
+    "id": "ki",
+    "category": "group",
+    "gloss_ja": "節終了"
+  },
+  "ho": {
+    "id": "ho",
+    "category": "placeholder",
+    "gloss_ja": "未指定の項"
+  },
+  "ra": {
+    "id": "ra",
+    "category": "position",
+    "gloss_ja": "第1項"
+  },
+  "re": {
+    "id": "re",
+    "category": "position",
+    "gloss_ja": "第2項"
+  },
+  "ri": {
+    "id": "ri",
+    "category": "position",
+    "gloss_ja": "第3項"
+  },
+  "ro": {
+    "id": "ro",
+    "category": "position",
+    "gloss_ja": "第4項"
+  },
+  "ru": {
+    "id": "ru",
+    "category": "position",
+    "gloss_ja": "第5項"
+  },
+  "go": {
+    "id": "go",
+    "category": "prefix",
+    "gloss_ja": "述語先行"
+  },
+  "e": {
+    "id": "e",
+    "category": "binary",
+    "gloss_ja": "AND"
+  },
+  "o": {
+    "id": "o",
+    "category": "binary",
+    "gloss_ja": "OR"
+  },
+  "eo": {
+    "id": "eo",
+    "category": "binary",
+    "gloss_ja": "XOR"
+  },
+  "si": {
+    "id": "si",
+    "category": "binary",
+    "gloss_ja": "IMPLIES"
+  },
+  "bi": {
+    "id": "bi",
+    "category": "binary",
+    "gloss_ja": "IFF"
+  },
+  "an": {
+    "id": "an",
+    "category": "quantifier",
+    "gloss_ja": "FORALL"
+  },
+  "en": {
+    "id": "en",
+    "category": "quantifier",
+    "gloss_ja": "EXISTS"
+  },
+  "za": {
+    "id": "za",
+    "category": "variable",
+    "gloss_ja": "変数1"
+  },
+  "ze": {
+    "id": "ze",
+    "category": "variable",
+    "gloss_ja": "変数2"
+  },
+  "zi": {
+    "id": "zi",
+    "category": "variable",
+    "gloss_ja": "変数3"
+  },
+  "zo": {
+    "id": "zo",
+    "category": "variable",
+    "gloss_ja": "変数4"
+  },
+  "zu": {
+    "id": "zu",
+    "category": "variable",
+    "gloss_ja": "変数5"
+  },
+  "ma": {
+    "id": "ma",
+    "category": "formation",
+    "gloss_ja": "使役"
+  },
+  "jo": {
+    "id": "jo",
+    "category": "formation",
+    "gloss_ja": "一項述語の論理積"
+  },
+  "se": {
+    "id": "se",
+    "category": "evidence",
+    "gloss_ja": "直接観測"
+  },
+  "he": {
+    "id": "he",
+    "category": "evidence",
+    "gloss_ja": "他者報告"
+  },
+  "du": {
+    "id": "du",
+    "category": "evidence",
+    "gloss_ja": "推論"
+  },
+  "te": {
+    "id": "te",
+    "category": "evidence",
+    "gloss_ja": "検証の自己報告"
+  },
+  "ha": {
+    "id": "ha",
+    "category": "evidence",
+    "gloss_ja": "仮説"
+  },
+  "ne": {
+    "id": "ne",
+    "category": "evidence",
+    "gloss_ja": "判断不能"
+  }
+}

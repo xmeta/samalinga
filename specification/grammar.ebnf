@@ -1,0 +1,25 @@
+(* Samalinga v0.1.0-draft; lexical categories from lexicon/*.json.
+   Semantic checks: registered roots, arity, slot uniqueness, types, bound variables.
+   Tokens separated by whitespace; final period may adjoin preceding token. *)
+sentence    = [ mood | evidence ], formula, [ "." ] ;
+formula     = atomic | unary, group | binary, group, group
+            | quantifier, variable, group ;
+atomic      = term, [ tense ], [ "no" ], predicate, { term }, { tagged }
+            | "go", predicate, tagged, { tagged } ;
+group       = "ke", formula, "ki" ;
+term        = pronoun | variable | "lo", predicate | "la", name | "ho" | group ;
+tagged      = position, term ;
+predicate   = { "ma" }, root, { "jo", root } ;
+position    = "ra" | "re" | "ri" | "ro" | "ru" ;
+unary       = "no" | tense ;
+binary      = "e" | "o" | "eo" | "si" | "bi" ;
+quantifier  = "an" | "en" ;
+variable    = "za" | "ze" | "zi" | "zo" | "zu" ;
+tense       = "pa" | "na" | "fu" ;
+mood        = "ka" | "pe" ;
+evidence    = "se" | "he" | "du" | "te" | "ha" | "ne" ;
+pronoun     = "mi" | "tu" | "ta" | "nu" | "li" ;
+(* root = registered lexical root; name = JSON string satisfying phonology.md.
+   Reference implementation resource admission: both input and canonical output
+   <= 16384 UTF-16 code units; maximum AST formula depth 128 (root = 1),
+   including implicit unary nodes and proposition arguments. See semantics.md. *)

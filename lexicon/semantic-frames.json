@@ -1,0 +1,267 @@
+{
+  "ama": {
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "lover",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "beloved",
+        "type": "entity"
+      }
+    ]
+  },
+  "suki": {
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "liker",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "liked",
+        "type": "entity"
+      }
+    ]
+  },
+  "pani": {
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "water",
+        "type": "entity"
+      }
+    ]
+  },
+  "manu": {
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "human",
+        "type": "entity"
+      }
+    ]
+  },
+  "kitabu": {
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "book",
+        "type": "entity"
+      }
+    ]
+  },
+  "cai": {
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "tea",
+        "type": "entity"
+      }
+    ]
+  },
+  "mira": {
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "observer",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "observed",
+        "type": "entity"
+      }
+    ]
+  },
+  "soma": {
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "reader",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "reading_material",
+        "type": "entity"
+      }
+    ]
+  },
+  "sabi": {
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "knower",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "proposition",
+        "type": "proposition"
+      }
+    ]
+  },
+  "dona": {
+    "arity": 3,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "giver",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "gift",
+        "type": "entity"
+      },
+      {
+        "position": 3,
+        "role": "recipient",
+        "type": "entity"
+      }
+    ]
+  },
+  "yau": {
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "desirer",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "proposition",
+        "type": "proposition"
+      }
+    ]
+  },
+  "biba": {
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "drinker",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "drink",
+        "type": "entity"
+      }
+    ]
+  },
+  "safari": {
+    "arity": 4,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "traveler",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "destination",
+        "type": "entity"
+      },
+      {
+        "position": 3,
+        "role": "origin",
+        "type": "entity"
+      },
+      {
+        "position": 4,
+        "role": "means",
+        "type": "entity"
+      }
+    ]
+  },
+  "sana": {
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "healthy_entity",
+        "type": "entity"
+      }
+    ]
+  },
+  "hao": {
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "good_entity",
+        "type": "entity"
+      }
+    ]
+  },
+  "luma": {
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "light",
+        "type": "entity"
+      }
+    ]
+  },
+  "munda": {
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "world",
+        "type": "entity"
+      }
+    ]
+  },
+  "linga": {
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "language",
+        "type": "entity"
+      }
+    ]
+  },
+  "biyo": {
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "organism",
+        "type": "entity"
+      }
+    ]
+  },
+  "sama": {
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "entity",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "other_entity",
+        "type": "entity"
+      }
+    ]
+  }
+}

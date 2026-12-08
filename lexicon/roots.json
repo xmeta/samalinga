@@ -1,0 +1,367 @@
+{
+  "ama": {
+    "id": "ama",
+    "gloss_ja": "愛する",
+    "origin_hypothesis": "ロマンス諸語",
+    "origin_status": "unverified",
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "lover",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "beloved",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "suki": {
+    "id": "suki",
+    "gloss_ja": "好む",
+    "origin_hypothesis": "日本語",
+    "origin_status": "unverified",
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "liker",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "liked",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "pani": {
+    "id": "pani",
+    "gloss_ja": "水である",
+    "origin_hypothesis": "ヒンディー語",
+    "origin_status": "unverified",
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "water",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "manu": {
+    "id": "manu",
+    "gloss_ja": "人間である",
+    "origin_hypothesis": "サンスクリット",
+    "origin_status": "unverified",
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "human",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "kitabu": {
+    "id": "kitabu",
+    "gloss_ja": "本である",
+    "origin_hypothesis": "アラビア語・スワヒリ語",
+    "origin_status": "unverified",
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "book",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "cai": {
+    "id": "cai",
+    "gloss_ja": "茶である",
+    "origin_hypothesis": "中国語系の国際的借用語",
+    "origin_status": "unverified",
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "tea",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "mira": {
+    "id": "mira",
+    "gloss_ja": "見る",
+    "origin_hypothesis": "スペイン語",
+    "origin_status": "unverified",
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "observer",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "observed",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "soma": {
+    "id": "soma",
+    "gloss_ja": "読む",
+    "origin_hypothesis": "スワヒリ語",
+    "origin_status": "unverified",
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "reader",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "reading_material",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "sabi": {
+    "id": "sabi",
+    "gloss_ja": "知っている",
+    "origin_hypothesis": "ポルトガル語系",
+    "origin_status": "unverified",
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "knower",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "proposition",
+        "type": "proposition"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "dona": {
+    "id": "dona",
+    "gloss_ja": "与える",
+    "origin_hypothesis": "ラテン語系",
+    "origin_status": "unverified",
+    "arity": 3,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "giver",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "gift",
+        "type": "entity"
+      },
+      {
+        "position": 3,
+        "role": "recipient",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "yau": {
+    "id": "yau",
+    "gloss_ja": "望む",
+    "origin_hypothesis": "中国語",
+    "origin_status": "unverified",
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "desirer",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "proposition",
+        "type": "proposition"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "biba": {
+    "id": "biba",
+    "gloss_ja": "飲む",
+    "origin_hypothesis": "ラテン語系",
+    "origin_status": "unverified",
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "drinker",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "drink",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "safari": {
+    "id": "safari",
+    "gloss_ja": "移動・旅行する",
+    "origin_hypothesis": "アラビア語・スワヒリ語",
+    "origin_status": "unverified",
+    "arity": 4,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "traveler",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "destination",
+        "type": "entity"
+      },
+      {
+        "position": 3,
+        "role": "origin",
+        "type": "entity"
+      },
+      {
+        "position": 4,
+        "role": "means",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "sana": {
+    "id": "sana",
+    "gloss_ja": "健康である",
+    "origin_hypothesis": "ラテン語系",
+    "origin_status": "unverified",
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "healthy_entity",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "hao": {
+    "id": "hao",
+    "gloss_ja": "良い",
+    "origin_hypothesis": "中国語",
+    "origin_status": "unverified",
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "good_entity",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "luma": {
+    "id": "luma",
+    "gloss_ja": "光である",
+    "origin_hypothesis": "ラテン語系",
+    "origin_status": "unverified",
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "light",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "munda": {
+    "id": "munda",
+    "gloss_ja": "世界である",
+    "origin_hypothesis": "ロマンス諸語",
+    "origin_status": "unverified",
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "world",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "linga": {
+    "id": "linga",
+    "gloss_ja": "言語である",
+    "origin_hypothesis": "ラテン語系",
+    "origin_status": "unverified",
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "language",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "biyo": {
+    "id": "biyo",
+    "gloss_ja": "生物である",
+    "origin_hypothesis": "ギリシャ語系",
+    "origin_status": "unverified",
+    "arity": 1,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "organism",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  },
+  "sama": {
+    "id": "sama",
+    "gloss_ja": "同一である",
+    "origin_hypothesis": "サンスクリット・英語等の類似形",
+    "origin_status": "unverified",
+    "arity": 2,
+    "arguments": [
+      {
+        "position": 1,
+        "role": "entity",
+        "type": "entity"
+      },
+      {
+        "position": 2,
+        "role": "other_entity",
+        "type": "entity"
+      }
+    ],
+    "version": "0.1.0-draft"
+  }
+}
