@@ -21,11 +21,17 @@ jobs:
           mkdir -p evaluation-output
           set -o pipefail
           node evaluation/pilot-ci.mjs | tee evaluation-output/pilot.json
+      - name: Run research checks
+        if: always()
+        run: |
+          mkdir -p evaluation-output
+          set -o pipefail
+          node evaluation/research-check.mjs | tee evaluation-output/research.json
       - name: Publish diagnostic evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: public-development-pilot
-          path: evaluation-output/pilot.json
+          path: evaluation-output/*.json
           if-no-files-found: warn
           retention-days: 30

@@ -2,7 +2,9 @@ import {readFileSync} from "node:fs";
 import {parseSentence} from "../parser/index.mjs";
 import {generate} from "../generator/index.mjs";
 import {truth} from "../logic/truth.mjs";
-const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),"utf8"));
+import {strictJson,validateLexicon,validateGrammar} from "../lexicon/validate.mjs";
+import {runIssue7Checks} from "./issue7.mjs";
+const read=p=>strictJson(readFileSync(new URL(p,import.meta.url),"utf8"));
 const roots=read("../lexicon/roots.json"), particles=read("../lexicon/particles.json");
 const examples=read("../corpus/examples.json").map(e=>[e.text,e.gloss_ja]), negatives=read("../corpus/negative.json");
 function runChecks(parse,generate,truth,roots,particles,examples,negatives){
@@ -19,3 +21,7 @@ function runChecks(parse,generate,truth,roots,particles,examples,negatives){
 const count=runChecks(parseSentence,generate,truth,roots,particles,examples,negatives);
 if(JSON.stringify(read("../lexicon/semantic-frames.json"))!==JSON.stringify(Object.fromEntries(Object.entries(roots).map(([id,r])=>[id,{arity:r.arity,arguments:r.arguments}]))))throw Error("Semantic frames out of sync");
 console.log(count+1+" checks passed");
+validateLexicon(roots,particles);
+const grammar=readFileSync(new URL("../specification/grammar.ebnf",import.meta.url),"utf8");
+validateGrammar(grammar,particles);
+runIssue7Checks(roots,particles,grammar);

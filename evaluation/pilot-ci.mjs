@@ -7,7 +7,7 @@ import {generate} from "../generator/index.mjs";
 
 const paths = ["lexicon/roots.json","lexicon/particles.json","lexicon/semantic-frames.json",
   "corpus/examples.json","parser/index.mjs","generator/index.mjs","specification/grammar.ebnf",
-  "evaluation/pilot-ci.mjs"];
+  "evaluation/pilot-ci.mjs","lexicon/validate.mjs"];
 const bytes = Object.fromEntries(paths.map(p => [p,readFileSync(new URL("../"+p,import.meta.url))]));
 const read = p => JSON.parse(bytes[p].toString("utf8"));
 const roots = read("lexicon/roots.json"), particles = read("lexicon/particles.json");
@@ -65,14 +65,15 @@ for(const root of rootIds) {
 }
 assert.ok(generated.length>0);
 function evaluate(input) {
-  let normalized=null;
+  let normalized=null, initial_accepted=false;
   try {
     const ast=parseSentence(input);
+    initial_accepted=true;
     normalized=generate(ast);
-    return {input_length:input.length,output_length:normalized.length,
+    return {initial_accepted,input_length:input.length,output_length:normalized.length,
       roundtrip:JSON.stringify(ast)===JSON.stringify(parseSentence(normalized))};
   } catch(e) {
-    return {input_length:input.length,output_length:normalized?.length??null,roundtrip:false,error:String(e.message)};
+    return {initial_accepted,input_length:input.length,output_length:normalized?.length??null,roundtrip:false,error:String(e.message)};
   }
 }
 function summarize(inputs) {
@@ -110,11 +111,13 @@ const report={
   dictionary:{roots:rootIds.length,particles:particleIds.length,
     alternative_root_segmentations:lexical,all_word_pairs:pairs(words),root_pairs:pairs(rootIds)},
   public_examples,generated_atoms,boundary_probes,
-  boundary_gate:"diagnostic_only_pending_issue_7",
+  boundary_gate:"reject_noncanonical_admission",
   limitations:["ASCII edit distance is not auditory confusability",
     "Roundtrip is not independent semantic accuracy",
     "No other language or human participants were evaluated",
     "Boundary probes are reported separately, not counted as passing checks"]
 };
 console.log(JSON.stringify(report,null,2));
-if(public_examples.failed.length || generated_atoms.failed.length) process.exitCode=1;
+if(public_examples.failed.length || generated_atoms.failed.length ||
+   boundary_probes.input_limit.initial_accepted || !/^Canonical output size limit exceeded/.test(boundary_probes.input_limit.error??"") ||
+   boundary_probes.nesting_limit.initial_accepted || !/^AST formula depth limit exceeded/.test(boundary_probes.nesting_limit.error??"")) process.exitCode=1;
