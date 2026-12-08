@@ -8,7 +8,8 @@ const ops={e:"and",o:"or",eo:"xor",si:"implies",bi:"iff",no:"not",pa:"past",na:"
 const moods={ka:"polar_question",pe:"request"};
 const evidence={se:"observation_claim",he:"report_claim",du:"inference_claim",te:"verification_claim",ha:"hypothesis_claim",ne:"unknown_claim"};
 function mapped(map,key){if(!Object.hasOwn(map,key))throw Error("Unsupported symbol "+key);return map[key];}
-export function toCandidateMeaning(ast,roots) {
+export function toCandidateMeaning(ast,roots,version=1) {
+  if(version!==1&&version!==2)throw Error("Unsupported candidate version");
   function pred(p){
     if(p.kind==="root")return {kind:"concept",id:mapped(ids,p.id)};
     if(p.kind==="andPredicate"){
@@ -41,10 +42,16 @@ export function toCandidateMeaning(ast,roots) {
       case "unary":return {kind:"unary",op:mapped(ops,f.op),formula:formula(f.formula,b)};
       case "binary":return {kind:"binary",op:mapped(ops,f.op),left:formula(f.left,b),right:formula(f.right,b)};
       case "quantifier":return {kind:"quantifier",op:mapped(ops,f.op),formula:formula(f.formula,[...b,f.variable])};
+      case "exactly":
+        if(version!==2)throw Error("Requires candidate v2");
+        return {kind:"exactly",count:f.count,formula:formula(f.formula,[...b,f.variable])};
+      case "entityCause":
+        if(version!==2)throw Error("Requires candidate v2");
+        return {kind:"entity_cause",causer:term(f.causer,b),affected:term(f.affected,b),predicate:pred(f.predicate)};
       default:throw Error("Unsupported formula "+f.kind);
     }
   }
   if(ast.kind!=="sentence")throw Error("Expected sentence");
-  return {schema:"meaning-structure-candidate-v1",mood:ast.mood?mapped(moods,ast.mood):null,
+  return {schema:"meaning-structure-candidate-v"+version,mood:ast.mood?mapped(moods,ast.mood):null,
     epistemic_claim:ast.evidence?mapped(evidence,ast.evidence):null,formula:formula(ast.formula,[])};
 }

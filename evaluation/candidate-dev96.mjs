@@ -1,7 +1,8 @@
 // Public development structural pilot; no independent adjudication or language comparison.
 import {readFileSync} from "node:fs";
 import {isDeepStrictEqual as equal} from "node:util";
-import {parseCandidate} from "./candidate-parser.mjs";
+import {parseCandidate,parseCandidateV2} from "./candidate-parser.mjs";
+import {generateCandidateV2} from "./candidate-v2-generator.mjs";
 import {generate} from "../generator/index.mjs";
 import {toCandidateMeaning} from "./candidate-meaning.mjs";
 import {loadPublic} from "./issue8.mjs";
@@ -18,7 +19,7 @@ const mapped=(map,k)=>Object.hasOwn(map,k)?map[k]:outside("unmapped:"+k);
 const group=s=>"ke "+s+" ki";
 // Encode the developer-draft neutral expression directly, not from parser AST.
 // This is a narrow structural mapping, not a claim of natural or uniquely correct translation.
-function render(target){
+function render(target,version){
   function term(t,env){
     switch(t[0]){
       case "ref":return mapped(refs,t[1]);
@@ -41,7 +42,12 @@ function render(target){
       if(env.length===variableIds.length)outside("binder_depth");
       return mapped(ops,op)+" "+variableIds[env.length]+" "+group(formula(a[1],[...env,a[0]]));
     }
-    // In particular causation is a placeholder in current semantics, not a verified cause relation.
+    if(version===2&&op==="exactly"){
+      if(env.length===variableIds.length)outside("binder_depth");
+      return "ko "+JSON.stringify(String(a[0]))+" "+variableIds[env.length]+" "+group(formula(a[2],[...env,a[1]]));
+    }
+    if(version===2&&op==="cause_entity")return "ce "+term(a[0],env)+" "+term(a[1],env)+" "+mapped(concepts,a[2]);
+    // Existing ma remains a placeholder, not a verified cause relation.
     outside("formula:"+op);
   }
   let f=target,mark="";
@@ -54,6 +60,7 @@ function expected(t,env=[]){
   const [op,...a]=t;
   if(op==="var"){const i=env.lastIndexOf(a[0]);if(i<0)throw Error("Free target variable");return ["bound",env.length-1-i];}
   if(op==="forall"||op==="exists")return [op,expected(a[1],[...env,a[0]])];
+  if(op==="exactly")return [op,a[0],expected(a[2],[...env,a[1]])];
   return [op,...a.map(v=>Array.isArray(v)?expected(v,env):v)];
 }
 // Decode the existing semantic IR, rather than simply reversing the renderer's surface text.
@@ -79,6 +86,8 @@ function projected(ir){
       case "unary":return [f.op,formula(f.formula)];
       case "binary":return [f.op,formula(f.left),formula(f.right)];
       case "quantifier":return [f.op,formula(f.formula)];
+      case "exactly":return ["exactly",f.count,formula(f.formula)];
+      case "entity_cause":return ["cause_entity",term(f.causer),term(f.affected),f.predicate.id];
       default:throw Error("Unexpected formula "+f.kind);
     }
   }
@@ -87,18 +96,20 @@ function projected(ir){
   if(ir.epistemic_claim)f=["evidence",ir.epistemic_claim.replace(/_claim$/,""),f];
   return f;
 }
-export function candidateDev96Pilot(){
+export function candidateDev96Pilot(version=1){
+  if(version!==1&&version!==2)throw Error("Unsupported candidate version");
+  const parse=version===2?parseCandidateV2:parseCandidate,serialize=version===2?generateCandidateV2:generate;
   const ctx=loadPublic(), rows=[];
   for(const t of ctx.tasks){
     const base={id:t.id,stratum:t.stratum,difficulty:t.difficulty,target:t.meaning};
     let surface;
-    try{surface=render(t.meaning);}catch(e){
+    try{surface=render(t.meaning,version);}catch(e){
       if(!(e instanceof OutsideProjection))throw e;
       rows.push({...base,status:"outside_current_projection",reason:e.message});continue;
     }
     try{
-      const ast=parseCandidate(surface), canonical=generate(ast), other=parseCandidate(canonical);
-      const expectedTarget=expected(t.meaning), actual=projected(toCandidateMeaning(ast,roots)), reference=projected(toCandidateMeaning(other,roots));
+      const ast=parse(surface), canonical=serialize(ast), other=parse(canonical);
+      const expectedTarget=expected(t.meaning), actual=projected(toCandidateMeaning(ast,roots,version)), reference=projected(toCandidateMeaning(other,roots,version));
       const matched=equal(ast,other)&&equal(actual,expectedTarget)&&equal(reference,expectedTarget);
       rows.push({...base,surface,expected_structure:expectedTarget,actual_structure:actual,canonical_structure:reference,canonical,
         status:matched?"structural_match":"mismatch",written_utf16:surface.length});

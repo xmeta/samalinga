@@ -49,7 +49,7 @@ function scan(s){
 
 // Predictive table expands a concrete syntax tree with an explicit stack.
 // No recursive-descent decisions or semantic operations during recognition.
-function concrete(tokens){
+function concrete(tokens,grammar){
   const tree={symbol:"N:sentence",children:[]}, eof={symbol:"T:@eof"};
   const stack=[eof,tree];let i=0,steps=0;
   while(stack.length){
@@ -153,6 +153,19 @@ function semantic(tree){
     if(depth>DEPTH)reject("surface_depth");
     const p=parts(n),h=p[0];
     switch(rule(h)){
+      case "exact":{
+        const [,count,v,body]=parts(h);
+        if(!/^(0|[1-9][0-9]?)$/.test(count.value)||Number(count.value)>64)reject("cardinality");
+        const variable=word(v);
+        return {kind:"exactly",count:Number(count.value),variable,formula:group(body,[...env,variable],depth+1)};
+      }
+      case "entitycause":{
+        const [,a,b,r]=parts(h),causer=term(a,env,depth),affected=term(b,env,depth);
+        if([causer,affected].some(t=>["proposition","unspecified"].includes(t.kind)))reject("entity_cause_type");
+        const id=r.value,types=roots[id].arguments.map(a=>a.type);
+        if(types.length!==1||types[0]!=="entity")reject("entity_cause_predicate");
+        return {kind:"entityCause",causer,affected,predicate:{kind:"root",id}};
+      }
       case "atomic":return atomic(h,env,depth);
       case "unary":return unary(word(h),group(p[1],env,depth+1));
       case "binary":return {kind:"binary",op:word(h),left:group(p[1],env,depth+1),right:group(p[2],env,depth+1)};
@@ -197,13 +210,25 @@ function canonicalLength(ast){
       case "unary":return f.op.length+7+formula(f.formula,depth+1);
       case "binary":return f.op.length+14+formula(f.left,depth+1)+formula(f.right,depth+1);
       case "quantifier":return f.op.length+f.variable.length+8+formula(f.formula,depth+1);
+      case "exactly":return 11+JSON.stringify(String(f.count)).length+f.variable.length+formula(f.formula,depth+1);
+      case "entityCause":return 5+term(f.causer,depth)+term(f.affected,depth)+pred(f.predicate);
       default:throw Error("Unexpected formula");
     }
   }
   return 1+(ast.mood||ast.evidence?(ast.mood||ast.evidence).length+1:0)+formula(ast.formula,1);
 }
 export function parseCandidate(input){
-  const ast=semantic(concrete(scan(input)));
+  const ast=semantic(concrete(scan(input),grammar));
+  if(canonicalLength(ast)>LIMIT)reject("canonical_size");
+  return ast;
+}
+
+// Separate opt-in grammar; v1 continues using its original table.
+const grammarV2=analyze(compileGrammar(read("specification/semantic-surface-v2.ebnf")));
+if(grammarV2.conflicts.length||grammarV2.cycles.length||grammarV2.unproductive.length)
+  throw Error("Candidate v2 grammar is not predictive");
+export function parseCandidateV2(input){
+  const ast=semantic(concrete(scan(input),grammarV2));
   if(canonicalLength(ast)>LIMIT)reject("canonical_size");
   return ast;
 }
