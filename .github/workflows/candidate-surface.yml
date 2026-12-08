@@ -1,0 +1,31 @@
+name: Experimental candidate surface checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate-surface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run candidate surface checks
+        run: |
+          mkdir -p evaluation-output
+          set -o pipefail
+          node evaluation/candidate-surface-check.mjs | tee evaluation-output/candidate-surface.json
+      - name: Publish candidate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-candidate-surface
+          path: evaluation-output/candidate-surface.json
+          if-no-files-found: warn
+          retention-days: 30
