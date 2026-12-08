@@ -1,0 +1,31 @@
+name: Public candidate modal causal semantics
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  semantic-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check public candidate models
+        run: |
+          mkdir -p evaluation-output
+          set -o pipefail
+          node evaluation/modal-causal-check.mjs | tee evaluation-output/modal-causal.json
+      - name: Publish candidate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-modal-causal-candidate
+          path: evaluation-output/modal-causal.json
+          if-no-files-found: warn
+          retention-days: 30
