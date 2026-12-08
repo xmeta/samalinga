@@ -1,0 +1,106 @@
+{
+  "schema": "samalinga-benchmark-manifest-v1",
+  "scope": "public_development_only",
+  "registration_status": "draft_not_registered",
+  "foundation_commit": "74c935b19c0a7d7bec756f39f3500cded67617cd",
+  "task_file": "evaluation/dev96.json",
+  "files_sha256": {
+    "evaluation/dev96.json": "38ea8bdb107be678f305cceba8909da89f4e1698ce271f8034583582c84d72b8",
+    "evaluation/protocol.md": "813c9c9cdefd715b84e8228c1f8881a30b5e0fa7cd7cf55b29309e6ecf49cd2f",
+    "evaluation/issue8-schema.json": "bd9ef7999251be0982b6210f8f588f7d956b649389b7dd862741d0f1baf8d8fd",
+    "evaluation/issue8.mjs": "6c7bd5203bd5d21bd9ce595b8e2c221f0271aee084ea595fc9d22598d4f0be50",
+    "evaluation/issue8-check.mjs": "5853acc6db2e900e3f1668c9c19a40a93d2db2bfb527498986947a66268c2d30",
+    ".github/workflows/evaluation.yml": "f3cc2cf11f9751143ce40436e03e91c1150cc5d0d81ef8e1212de778c1bbb8aa",
+    "lexicon/validate.mjs": "a7afaa29fe031c30eed3a6b401c70ee73105f608b84804fff1089844b8b39aa1"
+  },
+  "design": {
+    "strata": [
+      "daily",
+      "arguments_reference",
+      "negation_logic",
+      "quantification_scope",
+      "tense_modality",
+      "causality_evidence"
+    ],
+    "difficulty": [
+      "basic",
+      "advanced"
+    ],
+    "dev_per_stratum": 16,
+    "holdout_per_stratum": 24
+  },
+  "languages": [
+    {
+      "id": "samalinga",
+      "role": "target",
+      "bibliographic_url": "https://github.com/xmeta/samalinga",
+      "version": "v0.1.0-draft",
+      "dialect": null,
+      "rights_status": "unverified",
+      "materials": [],
+      "translator_refs": [],
+      "adjudicator_ref": null
+    },
+    {
+      "id": "lidepla",
+      "role": "primary",
+      "bibliographic_url": "https://lidepla.net/p/02_intro/",
+      "version": null,
+      "dialect": null,
+      "rights_status": "unverified",
+      "materials": [],
+      "translator_refs": [],
+      "adjudicator_ref": null
+    },
+    {
+      "id": "lojban",
+      "role": "primary",
+      "bibliographic_url": "https://mw.lojban.org/papri/The_Complete_Lojban_Language",
+      "version": null,
+      "dialect": null,
+      "rights_status": "unverified",
+      "materials": [],
+      "translator_refs": [],
+      "adjudicator_ref": null
+    },
+    {
+      "id": "esperanto",
+      "role": "additional",
+      "bibliographic_url": "https://esperantopedia.org/about/fundamento/",
+      "version": null,
+      "dialect": null,
+      "rights_status": "unverified",
+      "materials": [],
+      "translator_refs": [],
+      "adjudicator_ref": null
+    },
+    {
+      "id": "toki_pona",
+      "role": "additional",
+      "bibliographic_url": "https://tokipona.org/",
+      "version": null,
+      "dialect": null,
+      "rights_status": "unverified",
+      "materials": [],
+      "translator_refs": [],
+      "adjudicator_ref": null
+    },
+    {
+      "id": "english",
+      "role": "reference",
+      "bibliographic_url": null,
+      "version": null,
+      "dialect": null,
+      "rights_status": "unverified",
+      "materials": [],
+      "translator_refs": [],
+      "adjudicator_ref": null
+    }
+  ],
+  "holdout": {
+    "status": "not_created",
+    "planned_count": 144,
+    "sha256": null,
+    "custodian_ref": null
+  }
+}

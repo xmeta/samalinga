@@ -27,6 +27,12 @@ jobs:
           mkdir -p evaluation-output
           set -o pipefail
           node evaluation/research-check.mjs | tee evaluation-output/research.json
+      - name: Run Issue 8 public benchmark checks
+        if: always()
+        run: |
+          mkdir -p evaluation-output
+          set -o pipefail
+          node evaluation/issue8-check.mjs | tee evaluation-output/issue8.json
       - name: Publish diagnostic evidence
         if: always()
         uses: actions/upload-artifact@v4
