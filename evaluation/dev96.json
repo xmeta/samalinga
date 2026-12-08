@@ -1,0 +1,2272 @@
+{
+  "schema": "samalinga-neutral-dev-v1",
+  "scope": "public_development_only",
+  "annotation_status": "developer_draft_not_independently_adjudicated",
+  "tasks": [
+    {
+      "id": "dev-daily-01",
+      "stratum": "daily",
+      "difficulty": "basic",
+      "scenario_ja": "話者は聞き手を愛する。",
+      "meaning": [
+        "relation",
+        "love",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "ref",
+          "addressee"
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-02",
+      "stratum": "daily",
+      "difficulty": "basic",
+      "scenario_ja": "話者は茶を好む。",
+      "meaning": [
+        "relation",
+        "like",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "description",
+          "tea"
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-03",
+      "stratum": "daily",
+      "difficulty": "basic",
+      "scenario_ja": "聞き手は水を飲む。",
+      "meaning": [
+        "relation",
+        "drink",
+        [
+          "ref",
+          "addressee"
+        ],
+        [
+          "description",
+          "water"
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-04",
+      "stratum": "daily",
+      "difficulty": "basic",
+      "scenario_ja": "第三者は本を読む。",
+      "meaning": [
+        "relation",
+        "read",
+        [
+          "ref",
+          "third"
+        ],
+        [
+          "description",
+          "book"
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-05",
+      "stratum": "daily",
+      "difficulty": "basic",
+      "scenario_ja": "話者は健康である。",
+      "meaning": [
+        "relation",
+        "healthy",
+        [
+          "ref",
+          "speaker"
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-06",
+      "stratum": "daily",
+      "difficulty": "basic",
+      "scenario_ja": "第三者は人間である。",
+      "meaning": [
+        "relation",
+        "human",
+        [
+          "ref",
+          "third"
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-07",
+      "stratum": "daily",
+      "difficulty": "basic",
+      "scenario_ja": "指示対象は本である。",
+      "meaning": [
+        "relation",
+        "book",
+        [
+          "ref",
+          "third"
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-08",
+      "stratum": "daily",
+      "difficulty": "basic",
+      "scenario_ja": "指示対象は水である。",
+      "meaning": [
+        "relation",
+        "water",
+        [
+          "ref",
+          "third"
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-09",
+      "stratum": "daily",
+      "difficulty": "advanced",
+      "scenario_ja": "話者とその仲間は第三者たちを見る。",
+      "meaning": [
+        "relation",
+        "see",
+        [
+          "ref",
+          "speaker_group"
+        ],
+        [
+          "ref",
+          "third_plural"
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-10",
+      "stratum": "daily",
+      "difficulty": "advanced",
+      "scenario_ja": "話者は聞き手が水を飲むことを知っている。",
+      "meaning": [
+        "relation",
+        "know",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "proposition",
+          [
+            "relation",
+            "drink",
+            [
+              "ref",
+              "addressee"
+            ],
+            [
+              "description",
+              "water"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-11",
+      "stratum": "daily",
+      "difficulty": "advanced",
+      "scenario_ja": "聞き手は話者が健康であることを望む。",
+      "meaning": [
+        "relation",
+        "desire",
+        [
+          "ref",
+          "addressee"
+        ],
+        [
+          "proposition",
+          [
+            "relation",
+            "healthy",
+            [
+              "ref",
+              "speaker"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-12",
+      "stratum": "daily",
+      "difficulty": "advanced",
+      "scenario_ja": "話者は本を聞き手に渡す。",
+      "meaning": [
+        "relation",
+        "give",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "description",
+          "book"
+        ],
+        [
+          "ref",
+          "addressee"
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-13",
+      "stratum": "daily",
+      "difficulty": "advanced",
+      "scenario_ja": "話者とその仲間は第三者たちと同一の集団である。",
+      "meaning": [
+        "relation",
+        "same",
+        [
+          "ref",
+          "speaker_group"
+        ],
+        [
+          "ref",
+          "third_plural"
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-14",
+      "stratum": "daily",
+      "difficulty": "advanced",
+      "scenario_ja": "指示対象は言語であり、かつ良い。",
+      "meaning": [
+        "and",
+        [
+          "relation",
+          "language",
+          [
+            "ref",
+            "third"
+          ]
+        ],
+        [
+          "relation",
+          "good",
+          [
+            "ref",
+            "third"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-15",
+      "stratum": "daily",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が、自分が茶を好むかどうかを聞き手に真偽質問する。",
+      "meaning": [
+        "question",
+        [
+          "relation",
+          "like",
+          [
+            "ref",
+            "speaker"
+          ],
+          [
+            "description",
+            "tea"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-daily-16",
+      "stratum": "daily",
+      "difficulty": "advanced",
+      "scenario_ja": "聞き手に、本を読むよう依頼する。",
+      "meaning": [
+        "request",
+        [
+          "relation",
+          "read",
+          [
+            "ref",
+            "addressee"
+          ],
+          [
+            "description",
+            "book"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-01",
+      "stratum": "arguments_reference",
+      "difficulty": "basic",
+      "scenario_ja": "話者が聞き手に茶を与える。",
+      "meaning": [
+        "relation",
+        "give",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "description",
+          "tea"
+        ],
+        [
+          "ref",
+          "addressee"
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-02",
+      "stratum": "arguments_reference",
+      "difficulty": "basic",
+      "scenario_ja": "聞き手が話者に茶を与える。",
+      "meaning": [
+        "relation",
+        "give",
+        [
+          "ref",
+          "addressee"
+        ],
+        [
+          "description",
+          "tea"
+        ],
+        [
+          "ref",
+          "speaker"
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-03",
+      "stratum": "arguments_reference",
+      "difficulty": "basic",
+      "scenario_ja": "話者が第三者に本を与える。",
+      "meaning": [
+        "relation",
+        "give",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "description",
+          "book"
+        ],
+        [
+          "ref",
+          "third"
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-04",
+      "stratum": "arguments_reference",
+      "difficulty": "basic",
+      "scenario_ja": "話者が聞き手に何かを与える。贈り物の項は未指定であり存在量化は要求しない。",
+      "meaning": [
+        "relation",
+        "give",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "unspecified"
+        ],
+        [
+          "ref",
+          "addressee"
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-05",
+      "stratum": "arguments_reference",
+      "difficulty": "basic",
+      "scenario_ja": "話者が茶を与える。受け手の項は未指定。",
+      "meaning": [
+        "relation",
+        "give",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "description",
+          "tea"
+        ],
+        [
+          "unspecified"
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-06",
+      "stratum": "arguments_reference",
+      "difficulty": "basic",
+      "scenario_ja": "名前が「葵」の人物を話者が見る。",
+      "meaning": [
+        "relation",
+        "see",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "name",
+          "葵"
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-07",
+      "stratum": "arguments_reference",
+      "difficulty": "basic",
+      "scenario_ja": "聞き手は名前が「葵」の人物を愛する。",
+      "meaning": [
+        "relation",
+        "love",
+        [
+          "ref",
+          "addressee"
+        ],
+        [
+          "name",
+          "葵"
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-08",
+      "stratum": "arguments_reference",
+      "difficulty": "basic",
+      "scenario_ja": "話者が文脈上の第三対象（文書）を読む。",
+      "meaning": [
+        "relation",
+        "read",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "ref",
+          "third"
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-09",
+      "stratum": "arguments_reference",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が「北港」から「南港」へ船で移動する。",
+      "meaning": [
+        "relation",
+        "travel",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "name",
+          "南港"
+        ],
+        [
+          "name",
+          "北港"
+        ],
+        [
+          "description",
+          "ship"
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-10",
+      "stratum": "arguments_reference",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が南港へ移動する。出発地と手段は未指定。",
+      "meaning": [
+        "relation",
+        "travel",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "name",
+          "南港"
+        ],
+        [
+          "unspecified"
+        ],
+        [
+          "unspecified"
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-11",
+      "stratum": "arguments_reference",
+      "difficulty": "advanced",
+      "scenario_ja": "聞き手が北港から移動する。目的地と手段は未指定。",
+      "meaning": [
+        "relation",
+        "travel",
+        [
+          "ref",
+          "addressee"
+        ],
+        [
+          "unspecified"
+        ],
+        [
+          "name",
+          "北港"
+        ],
+        [
+          "unspecified"
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-12",
+      "stratum": "arguments_reference",
+      "difficulty": "advanced",
+      "scenario_ja": "名前が「葵」の人物が名前が「凛」の人物に本を与える。",
+      "meaning": [
+        "relation",
+        "give",
+        [
+          "name",
+          "葵"
+        ],
+        [
+          "description",
+          "book"
+        ],
+        [
+          "name",
+          "凛"
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-13",
+      "stratum": "arguments_reference",
+      "difficulty": "advanced",
+      "scenario_ja": "本という文脈上の対象と第三者が同一である。",
+      "meaning": [
+        "relation",
+        "same",
+        [
+          "description",
+          "book"
+        ],
+        [
+          "ref",
+          "third"
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-14",
+      "stratum": "arguments_reference",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が本を見て、聞き手が同じ文脈上の本を読む。",
+      "meaning": [
+        "and",
+        [
+          "relation",
+          "see",
+          [
+            "ref",
+            "speaker"
+          ],
+          [
+            "description",
+            "book"
+          ]
+        ],
+        [
+          "relation",
+          "read",
+          [
+            "ref",
+            "addressee"
+          ],
+          [
+            "description",
+            "book"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-15",
+      "stratum": "arguments_reference",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が聞き手の健康を知っている。命題を対象項にする。",
+      "meaning": [
+        "relation",
+        "know",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "proposition",
+          [
+            "relation",
+            "healthy",
+            [
+              "ref",
+              "addressee"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-arguments_reference-16",
+      "stratum": "arguments_reference",
+      "difficulty": "advanced",
+      "scenario_ja": "聞き手が見ている対象の少なくとも一つに、話者が茶を与える。",
+      "meaning": [
+        "exists",
+        "x",
+        [
+          "and",
+          [
+            "relation",
+            "see",
+            [
+              "ref",
+              "addressee"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ],
+          [
+            "relation",
+            "give",
+            [
+              "ref",
+              "speaker"
+            ],
+            [
+              "description",
+              "tea"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-01",
+      "stratum": "negation_logic",
+      "difficulty": "basic",
+      "scenario_ja": "話者は聞き手を愛していない。",
+      "meaning": [
+        "not",
+        [
+          "relation",
+          "love",
+          [
+            "ref",
+            "speaker"
+          ],
+          [
+            "ref",
+            "addressee"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-02",
+      "stratum": "negation_logic",
+      "difficulty": "basic",
+      "scenario_ja": "話者は健康であり、聞き手も健康である。",
+      "meaning": [
+        "and",
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "speaker"
+          ]
+        ],
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "addressee"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-03",
+      "stratum": "negation_logic",
+      "difficulty": "basic",
+      "scenario_ja": "話者か聞き手の少なくとも一方は健康である。",
+      "meaning": [
+        "or",
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "speaker"
+          ]
+        ],
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "addressee"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-04",
+      "stratum": "negation_logic",
+      "difficulty": "basic",
+      "scenario_ja": "話者と聞き手のちょうど一方だけが健康である。",
+      "meaning": [
+        "xor",
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "speaker"
+          ]
+        ],
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "addressee"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-05",
+      "stratum": "negation_logic",
+      "difficulty": "basic",
+      "scenario_ja": "話者が健康ならば聞き手が健康である（実質含意）。",
+      "meaning": [
+        "implies",
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "speaker"
+          ]
+        ],
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "addressee"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-06",
+      "stratum": "negation_logic",
+      "difficulty": "basic",
+      "scenario_ja": "話者が健康であることと聞き手が健康であることは同値である。",
+      "meaning": [
+        "iff",
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "speaker"
+          ]
+        ],
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "addressee"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-07",
+      "stratum": "negation_logic",
+      "difficulty": "basic",
+      "scenario_ja": "話者は茶を好まず、水を飲む。",
+      "meaning": [
+        "and",
+        [
+          "not",
+          [
+            "relation",
+            "like",
+            [
+              "ref",
+              "speaker"
+            ],
+            [
+              "description",
+              "tea"
+            ]
+          ]
+        ],
+        [
+          "relation",
+          "drink",
+          [
+            "ref",
+            "speaker"
+          ],
+          [
+            "description",
+            "water"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-08",
+      "stratum": "negation_logic",
+      "difficulty": "basic",
+      "scenario_ja": "第三者が人間でないということはない。二重否定の構造を保つ。",
+      "meaning": [
+        "not",
+        [
+          "not",
+          [
+            "relation",
+            "human",
+            [
+              "ref",
+              "third"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-09",
+      "stratum": "negation_logic",
+      "difficulty": "advanced",
+      "scenario_ja": "話者と聞き手が両方健康だ、という命題を否定する。",
+      "meaning": [
+        "not",
+        [
+          "and",
+          [
+            "relation",
+            "healthy",
+            [
+              "ref",
+              "speaker"
+            ]
+          ],
+          [
+            "relation",
+            "healthy",
+            [
+              "ref",
+              "addressee"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-10",
+      "stratum": "negation_logic",
+      "difficulty": "advanced",
+      "scenario_ja": "話者も聞き手も健康ではない。",
+      "meaning": [
+        "and",
+        [
+          "not",
+          [
+            "relation",
+            "healthy",
+            [
+              "ref",
+              "speaker"
+            ]
+          ]
+        ],
+        [
+          "not",
+          [
+            "relation",
+            "healthy",
+            [
+              "ref",
+              "addressee"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-11",
+      "stratum": "negation_logic",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が茶を好むか水を好むか、少なくとも一方という命題を否定する。",
+      "meaning": [
+        "not",
+        [
+          "or",
+          [
+            "relation",
+            "like",
+            [
+              "ref",
+              "speaker"
+            ],
+            [
+              "description",
+              "tea"
+            ]
+          ],
+          [
+            "relation",
+            "like",
+            [
+              "ref",
+              "speaker"
+            ],
+            [
+              "description",
+              "water"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-12",
+      "stratum": "negation_logic",
+      "difficulty": "advanced",
+      "scenario_ja": "聞き手が話者を愛しているならば、話者は聞き手を愛していない。",
+      "meaning": [
+        "implies",
+        [
+          "relation",
+          "love",
+          [
+            "ref",
+            "addressee"
+          ],
+          [
+            "ref",
+            "speaker"
+          ]
+        ],
+        [
+          "not",
+          [
+            "relation",
+            "love",
+            [
+              "ref",
+              "speaker"
+            ],
+            [
+              "ref",
+              "addressee"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-13",
+      "stratum": "negation_logic",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が水を飲むか茶を飲むかの排他的選択と、話者が健康であることの連言。",
+      "meaning": [
+        "and",
+        [
+          "xor",
+          [
+            "relation",
+            "drink",
+            [
+              "ref",
+              "speaker"
+            ],
+            [
+              "description",
+              "water"
+            ]
+          ],
+          [
+            "relation",
+            "drink",
+            [
+              "ref",
+              "speaker"
+            ],
+            [
+              "description",
+              "tea"
+            ]
+          ]
+        ],
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "speaker"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-14",
+      "stratum": "negation_logic",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が本を読むなら、話者か聞き手が本を見る。",
+      "meaning": [
+        "implies",
+        [
+          "relation",
+          "read",
+          [
+            "ref",
+            "speaker"
+          ],
+          [
+            "description",
+            "book"
+          ]
+        ],
+        [
+          "or",
+          [
+            "relation",
+            "see",
+            [
+              "ref",
+              "speaker"
+            ],
+            [
+              "description",
+              "book"
+            ]
+          ],
+          [
+            "relation",
+            "see",
+            [
+              "ref",
+              "addressee"
+            ],
+            [
+              "description",
+              "book"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-15",
+      "stratum": "negation_logic",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が聞き手の不健康を知っている。知識ではなく埋め込み命題を否定。",
+      "meaning": [
+        "relation",
+        "know",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "proposition",
+          [
+            "not",
+            [
+              "relation",
+              "healthy",
+              [
+                "ref",
+                "addressee"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-negation_logic-16",
+      "stratum": "negation_logic",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が聞き手の健康を知っている、という命題を否定する。",
+      "meaning": [
+        "not",
+        [
+          "relation",
+          "know",
+          [
+            "ref",
+            "speaker"
+          ],
+          [
+            "proposition",
+            [
+              "relation",
+              "healthy",
+              [
+                "ref",
+                "addressee"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-01",
+      "stratum": "quantification_scope",
+      "difficulty": "basic",
+      "scenario_ja": "健康である個体が少なくとも一つ存在する。",
+      "meaning": [
+        "exists",
+        "x",
+        [
+          "relation",
+          "healthy",
+          [
+            "var",
+            "x"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-02",
+      "stratum": "quantification_scope",
+      "difficulty": "basic",
+      "scenario_ja": "文脈のすべての個体は生物である。",
+      "meaning": [
+        "forall",
+        "x",
+        [
+          "relation",
+          "organism",
+          [
+            "var",
+            "x"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-03",
+      "stratum": "quantification_scope",
+      "difficulty": "basic",
+      "scenario_ja": "人間で健康な個体が存在する。",
+      "meaning": [
+        "exists",
+        "x",
+        [
+          "and",
+          [
+            "relation",
+            "human",
+            [
+              "var",
+              "x"
+            ]
+          ],
+          [
+            "relation",
+            "healthy",
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-04",
+      "stratum": "quantification_scope",
+      "difficulty": "basic",
+      "scenario_ja": "すべての人間は生物である（空の人間集合も許す含意）。",
+      "meaning": [
+        "forall",
+        "x",
+        [
+          "implies",
+          [
+            "relation",
+            "human",
+            [
+              "var",
+              "x"
+            ]
+          ],
+          [
+            "relation",
+            "organism",
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-05",
+      "stratum": "quantification_scope",
+      "difficulty": "basic",
+      "scenario_ja": "話者を愛する個体が存在する。",
+      "meaning": [
+        "exists",
+        "x",
+        [
+          "relation",
+          "love",
+          [
+            "var",
+            "x"
+          ],
+          [
+            "ref",
+            "speaker"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-06",
+      "stratum": "quantification_scope",
+      "difficulty": "basic",
+      "scenario_ja": "話者はすべての個体を愛する。",
+      "meaning": [
+        "forall",
+        "x",
+        [
+          "relation",
+          "love",
+          [
+            "ref",
+            "speaker"
+          ],
+          [
+            "var",
+            "x"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-07",
+      "stratum": "quantification_scope",
+      "difficulty": "basic",
+      "scenario_ja": "健康な個体は一つも存在しない。",
+      "meaning": [
+        "not",
+        [
+          "exists",
+          "x",
+          [
+            "relation",
+            "healthy",
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-08",
+      "stratum": "quantification_scope",
+      "difficulty": "basic",
+      "scenario_ja": "人間ではない個体が存在する。",
+      "meaning": [
+        "exists",
+        "x",
+        [
+          "not",
+          [
+            "relation",
+            "human",
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-09",
+      "stratum": "quantification_scope",
+      "difficulty": "advanced",
+      "scenario_ja": "文脈内のすべての個体を愛する個体が少なくとも一つ存在する。",
+      "meaning": [
+        "exists",
+        "x",
+        [
+          "forall",
+          "y",
+          [
+            "relation",
+            "love",
+            [
+              "var",
+              "x"
+            ],
+            [
+              "var",
+              "y"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-10",
+      "stratum": "quantification_scope",
+      "difficulty": "advanced",
+      "scenario_ja": "文脈内の各個体がそれぞれ少なくとも一つの個体を愛する。相手は同一でなくてよい。",
+      "meaning": [
+        "forall",
+        "x",
+        [
+          "exists",
+          "y",
+          [
+            "relation",
+            "love",
+            [
+              "var",
+              "x"
+            ],
+            [
+              "var",
+              "y"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-11",
+      "stratum": "quantification_scope",
+      "difficulty": "advanced",
+      "scenario_ja": "文脈内のすべての個体が愛する個体が少なくとも一つ存在する。",
+      "meaning": [
+        "exists",
+        "y",
+        [
+          "forall",
+          "x",
+          [
+            "relation",
+            "love",
+            [
+              "var",
+              "x"
+            ],
+            [
+              "var",
+              "y"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-12",
+      "stratum": "quantification_scope",
+      "difficulty": "advanced",
+      "scenario_ja": "文脈内のすべての個体を愛する個体は存在しない。",
+      "meaning": [
+        "not",
+        [
+          "exists",
+          "x",
+          [
+            "forall",
+            "y",
+            [
+              "relation",
+              "love",
+              [
+                "var",
+                "x"
+              ],
+              [
+                "var",
+                "y"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-13",
+      "stratum": "quantification_scope",
+      "difficulty": "advanced",
+      "scenario_ja": "文脈内のすべての個体が健康である、という命題を否定する。",
+      "meaning": [
+        "not",
+        [
+          "forall",
+          "x",
+          [
+            "relation",
+            "healthy",
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-14",
+      "stratum": "quantification_scope",
+      "difficulty": "advanced",
+      "scenario_ja": "すべての個体について、健康でないことが成立する。",
+      "meaning": [
+        "forall",
+        "x",
+        [
+          "not",
+          [
+            "relation",
+            "healthy",
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-15",
+      "stratum": "quantification_scope",
+      "difficulty": "advanced",
+      "scenario_ja": "本である個体が存在し、話者がそれを聞き手に与える。",
+      "meaning": [
+        "exists",
+        "x",
+        [
+          "and",
+          [
+            "relation",
+            "book",
+            [
+              "var",
+              "x"
+            ]
+          ],
+          [
+            "relation",
+            "give",
+            [
+              "ref",
+              "speaker"
+            ],
+            [
+              "var",
+              "x"
+            ],
+            [
+              "ref",
+              "addressee"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-quantification_scope-16",
+      "stratum": "quantification_scope",
+      "difficulty": "advanced",
+      "scenario_ja": "人間がちょうど二人存在する（個数制約を明示）。",
+      "meaning": [
+        "exactly",
+        2,
+        "x",
+        [
+          "relation",
+          "human",
+          [
+            "var",
+            "x"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-01",
+      "stratum": "tense_modality",
+      "difficulty": "basic",
+      "scenario_ja": "過去のある文脈時点で話者は健康だった。",
+      "meaning": [
+        "past",
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "speaker"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-02",
+      "stratum": "tense_modality",
+      "difficulty": "basic",
+      "scenario_ja": "現在、聞き手は健康である。",
+      "meaning": [
+        "present",
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "addressee"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-03",
+      "stratum": "tense_modality",
+      "difficulty": "basic",
+      "scenario_ja": "未来に話者は水を飲む。",
+      "meaning": [
+        "future",
+        [
+          "relation",
+          "drink",
+          [
+            "ref",
+            "speaker"
+          ],
+          [
+            "description",
+            "water"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-04",
+      "stratum": "tense_modality",
+      "difficulty": "basic",
+      "scenario_ja": "過去に話者は聞き手を愛していなかった。",
+      "meaning": [
+        "past",
+        [
+          "not",
+          [
+            "relation",
+            "love",
+            [
+              "ref",
+              "speaker"
+            ],
+            [
+              "ref",
+              "addressee"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-05",
+      "stratum": "tense_modality",
+      "difficulty": "basic",
+      "scenario_ja": "未来に聞き手は茶を飲まない。",
+      "meaning": [
+        "future",
+        [
+          "not",
+          [
+            "relation",
+            "drink",
+            [
+              "ref",
+              "addressee"
+            ],
+            [
+              "description",
+              "tea"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-06",
+      "stratum": "tense_modality",
+      "difficulty": "basic",
+      "scenario_ja": "話者は過去に本を読んだことを知っている。",
+      "meaning": [
+        "relation",
+        "know",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "proposition",
+          [
+            "past",
+            [
+              "relation",
+              "read",
+              [
+                "ref",
+                "speaker"
+              ],
+              [
+                "description",
+                "book"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-07",
+      "stratum": "tense_modality",
+      "difficulty": "basic",
+      "scenario_ja": "話者は聞き手が未来に健康になることを望む。",
+      "meaning": [
+        "relation",
+        "desire",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "proposition",
+          [
+            "future",
+            [
+              "relation",
+              "healthy",
+              [
+                "ref",
+                "addressee"
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-08",
+      "stratum": "tense_modality",
+      "difficulty": "basic",
+      "scenario_ja": "時点を指定せず、話者は水を好む。",
+      "meaning": [
+        "relation",
+        "like",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "description",
+          "water"
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-09",
+      "stratum": "tense_modality",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が過去に健康だった、という命題を否定する。",
+      "meaning": [
+        "not",
+        [
+          "past",
+          [
+            "relation",
+            "healthy",
+            [
+              "ref",
+              "speaker"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-10",
+      "stratum": "tense_modality",
+      "difficulty": "advanced",
+      "scenario_ja": "現在、話者は聞き手が過去に健康だったことを知る。",
+      "meaning": [
+        "present",
+        [
+          "relation",
+          "know",
+          [
+            "ref",
+            "speaker"
+          ],
+          [
+            "proposition",
+            [
+              "past",
+              [
+                "relation",
+                "healthy",
+                [
+                  "ref",
+                  "addressee"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-11",
+      "stratum": "tense_modality",
+      "difficulty": "advanced",
+      "scenario_ja": "過去に話者が本を読み、未来に聞き手が本を読む。",
+      "meaning": [
+        "and",
+        [
+          "past",
+          [
+            "relation",
+            "read",
+            [
+              "ref",
+              "speaker"
+            ],
+            [
+              "description",
+              "book"
+            ]
+          ]
+        ],
+        [
+          "future",
+          [
+            "relation",
+            "read",
+            [
+              "ref",
+              "addressee"
+            ],
+            [
+              "description",
+              "book"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-12",
+      "stratum": "tense_modality",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が水を飲むことは可能である。",
+      "meaning": [
+        "possible",
+        [
+          "relation",
+          "drink",
+          [
+            "ref",
+            "speaker"
+          ],
+          [
+            "description",
+            "water"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-13",
+      "stratum": "tense_modality",
+      "difficulty": "advanced",
+      "scenario_ja": "聞き手が健康であることは必然である。",
+      "meaning": [
+        "necessary",
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "addressee"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-14",
+      "stratum": "tense_modality",
+      "difficulty": "advanced",
+      "scenario_ja": "聞き手が本を読む義務がある。",
+      "meaning": [
+        "obligatory",
+        [
+          "relation",
+          "read",
+          [
+            "ref",
+            "addressee"
+          ],
+          [
+            "description",
+            "book"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-15",
+      "stratum": "tense_modality",
+      "difficulty": "advanced",
+      "scenario_ja": "話者は茶を飲んでよい（許可）。",
+      "meaning": [
+        "permitted",
+        [
+          "relation",
+          "drink",
+          [
+            "ref",
+            "speaker"
+          ],
+          [
+            "description",
+            "tea"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-tense_modality-16",
+      "stratum": "tense_modality",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が水を飲むことが不可能だ、という命題。",
+      "meaning": [
+        "not",
+        [
+          "possible",
+          [
+            "relation",
+            "drink",
+            [
+              "ref",
+              "speaker"
+            ],
+            [
+              "description",
+              "water"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-01",
+      "stratum": "causality_evidence",
+      "difficulty": "basic",
+      "scenario_ja": "話者は第三者の健康を直接観測したと主張する。",
+      "meaning": [
+        "evidence",
+        "observation",
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "third"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-02",
+      "stratum": "causality_evidence",
+      "difficulty": "basic",
+      "scenario_ja": "話者は第三者が健康だと他者から報告されたと主張する。",
+      "meaning": [
+        "evidence",
+        "report",
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "third"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-03",
+      "stratum": "causality_evidence",
+      "difficulty": "basic",
+      "scenario_ja": "話者は第三者が健康だと推論したと主張する。",
+      "meaning": [
+        "evidence",
+        "inference",
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "third"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-04",
+      "stratum": "causality_evidence",
+      "difficulty": "basic",
+      "scenario_ja": "話者は第三者の健康を検証したと主張する（外部検証の事実は保証しない）。",
+      "meaning": [
+        "evidence",
+        "verification",
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "third"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-05",
+      "stratum": "causality_evidence",
+      "difficulty": "basic",
+      "scenario_ja": "話者は第三者が健康であることを仮説として提示する。",
+      "meaning": [
+        "evidence",
+        "hypothesis",
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "third"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-06",
+      "stratum": "causality_evidence",
+      "difficulty": "basic",
+      "scenario_ja": "話者は第三者の健康について判断不能だと表明する。",
+      "meaning": [
+        "evidence",
+        "unknown",
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "third"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-07",
+      "stratum": "causality_evidence",
+      "difficulty": "basic",
+      "scenario_ja": "話者が聞き手を健康にする（原因主体と影響対象を指定）。",
+      "meaning": [
+        "cause_entity",
+        [
+          "ref",
+          "speaker"
+        ],
+        [
+          "ref",
+          "addressee"
+        ],
+        "healthy"
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-08",
+      "stratum": "causality_evidence",
+      "difficulty": "basic",
+      "scenario_ja": "聞き手が話者を健康にする。",
+      "meaning": [
+        "cause_entity",
+        [
+          "ref",
+          "addressee"
+        ],
+        [
+          "ref",
+          "speaker"
+        ],
+        "healthy"
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-09",
+      "stratum": "causality_evidence",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が水を飲むことが話者の健康の原因となる。",
+      "meaning": [
+        "cause_event",
+        [
+          "relation",
+          "drink",
+          [
+            "ref",
+            "speaker"
+          ],
+          [
+            "description",
+            "water"
+          ]
+        ],
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "speaker"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-10",
+      "stratum": "causality_evidence",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が水を飲むなら健康であるという実質含意のみ。因果を主張しない。",
+      "meaning": [
+        "implies",
+        [
+          "relation",
+          "drink",
+          [
+            "ref",
+            "speaker"
+          ],
+          [
+            "description",
+            "water"
+          ]
+        ],
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "speaker"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-11",
+      "stratum": "causality_evidence",
+      "difficulty": "advanced",
+      "scenario_ja": "話者が聞き手を健康にするという報告を受けたと主張する。",
+      "meaning": [
+        "evidence",
+        "report",
+        [
+          "cause_entity",
+          [
+            "ref",
+            "speaker"
+          ],
+          [
+            "ref",
+            "addressee"
+          ],
+          "healthy"
+        ]
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-12",
+      "stratum": "causality_evidence",
+      "difficulty": "advanced",
+      "scenario_ja": "話者は聞き手が健康でないと推論したと主張する。",
+      "meaning": [
+        "evidence",
+        "inference",
+        [
+          "not",
+          [
+            "relation",
+            "healthy",
+            [
+              "ref",
+              "addressee"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-13",
+      "stratum": "causality_evidence",
+      "difficulty": "advanced",
+      "scenario_ja": "話者は第三者が過去に本を読んだという直接観測を主張する。",
+      "meaning": [
+        "evidence",
+        "observation",
+        [
+          "past",
+          [
+            "relation",
+            "read",
+            [
+              "ref",
+              "third"
+            ],
+            [
+              "description",
+              "book"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-14",
+      "stratum": "causality_evidence",
+      "difficulty": "advanced",
+      "scenario_ja": "話者は、聞き手が水を飲むことが健康を生むという因果仮説を提示する。",
+      "meaning": [
+        "evidence",
+        "hypothesis",
+        [
+          "cause_event",
+          [
+            "relation",
+            "drink",
+            [
+              "ref",
+              "addressee"
+            ],
+            [
+              "description",
+              "water"
+            ]
+          ],
+          [
+            "relation",
+            "healthy",
+            [
+              "ref",
+              "addressee"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-15",
+      "stratum": "causality_evidence",
+      "difficulty": "advanced",
+      "scenario_ja": "話者は聞き手が健康だという報告について真偽質問をする。報告の主張と質問を両方保持。",
+      "meaning": [
+        "question",
+        [
+          "evidence",
+          "report",
+          [
+            "relation",
+            "healthy",
+            [
+              "ref",
+              "addressee"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dev-causality_evidence-16",
+      "stratum": "causality_evidence",
+      "difficulty": "advanced",
+      "scenario_ja": "話者は聞き手が健康である確率を0.7と見積もる。",
+      "meaning": [
+        "probability",
+        0.7,
+        [
+          "relation",
+          "healthy",
+          [
+            "ref",
+            "addressee"
+          ]
+        ]
+      ]
+    }
+  ]
+}
