@@ -4,7 +4,7 @@ import {parseSentence} from "../parser/index.mjs";
 import {generate} from "../generator/index.mjs";
 import {parseReference,ReferenceRejection} from "./reference-parser.mjs";
 
-export function boundaryPilot(){
+export function boundaryPilot({parse=parseSentence,referenceParse=parseReference,generateCanonical=generate}={}){
   const cases=[];
   const yes=(id,input)=>cases.push({id,input,expected:true});
   const no=(id,input)=>cases.push({id,input,expected:false});
@@ -51,17 +51,29 @@ export function boundaryPilot(){
   const rows=[];
   for(const c of cases){
     let actual=null,reference=null,actualError=null,referenceError=null,internalError=false;
-    try{actual=parseSentence(c.input);}catch(e){actualError=e.message;internalError||=e.constructor!==Error;}
-    try{reference=parseReference(c.input);}catch(e){referenceError=e.message;internalError||=!(e instanceof ReferenceRejection);}
+    let canonical=null,stage="surface_admission",diagnostic=null;
+    try{actual=parse(c.input);}catch(e){actualError=String(e?.message??e);internalError||=e?.constructor!==Error;}
+    try{reference=referenceParse(c.input);}catch(e){referenceError=String(e?.message??e);internalError||=!(e instanceof ReferenceRejection);}
     let matched=!internalError&&(actual!==null)===c.expected&&(reference!==null)===c.expected;
     if(matched&&c.expected){
-      if(c.id==="long-jo"){
-        const canon=generate(actual);
-        matched=longShape(actual)&&longShape(reference)&&longShape(parseReference(canon))&&canon==="go sana"+" jo sana".repeat(2000)+" ra mi.";
-      }else matched=equal(actual,reference)&&equal(parseReference(generate(actual)),reference);
+      try{
+        stage="canonical_generation";
+        canonical=generateCanonical(actual);
+        stage="canonical_reparse";
+        const reparsed=referenceParse(canonical);
+        stage="canonical_comparison";
+        if(c.id==="long-jo"){
+          matched=longShape(actual)&&longShape(reference)&&longShape(reparsed)&&canonical==="go sana"+" jo sana".repeat(2000)+" ra mi.";
+        }else matched=equal(actual,reference)&&equal(reparsed,reference);
+        if(!matched)diagnostic={name:"Mismatch",message:"AST or canonical shape differs",code:null};
+      }catch(e){
+        matched=false;
+        diagnostic={name:String(e?.name??"ThrownValue"),message:String(e?.message??e),code:typeof e?.code==="string"?e.code:null};
+      }
     }
     rows.push({id:c.id,expected:c.expected,actual_accepted:actual!==null,reference_accepted:reference!==null,
-      actual_error:actualError,reference_error:referenceError,passed:matched,...(matched?{}:{input:c.input})});
+      actual_error:actualError,reference_error:referenceError,passed:matched,
+      ...(matched?{}:{input:c.input,canonical,stage,diagnostic:diagnostic??{name:"Mismatch",message:"Unexpected surface admission or internal error",code:null}})});
   }
   return {total:rows.length,passed:rows.filter(r=>r.passed).length,rows};
 }

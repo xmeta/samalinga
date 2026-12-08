@@ -8,6 +8,7 @@ import {generate} from "../generator/index.mjs";
 import {compileGrammar,analyze,recognize} from "./grammar-ll1.mjs";
 import {parseReference,ReferenceRejection} from "./reference-parser.mjs";
 import {boundaryPilot} from "./reference-boundaries.mjs";
+import {boundaryEvidenceChecks} from "./boundary-evidence-check.mjs";
 import {dev96Pilot} from "./dev96-structural-pilot.mjs";
 
 const COUNT=10000, SEED=0x53414d39;
@@ -16,7 +17,7 @@ const paths=[
   "lexicon/validate.mjs","parser/index.mjs","generator/index.mjs",
   "evaluation/grammar-ll1.mjs","evaluation/issue9-check.mjs","evaluation/issue9.md",
   ".github/workflows/issue9.yml","evaluation/reference-parser.mjs",
-  "evaluation/reference-boundaries.mjs","evaluation/dev96-structural-pilot.mjs",
+  "evaluation/reference-boundaries.mjs","evaluation/boundary-evidence-check.mjs","evaluation/dev96-structural-pilot.mjs",
   "evaluation/meaning-ir.mjs","evaluation/issue8.mjs","evaluation/dev96.json",
   "evaluation/issue8-manifest.json","specification/semantics.md","specification/phonology.md"
 ];
@@ -330,6 +331,9 @@ const coverageOk=rootIds.every(id=>rootCoverage.get(id)>0)&&Object.values(genera
 if(!coverageOk)failures.push({kind:"coverage",error:"family or root coverage mismatch"});
 const boundaries=boundaryPilot(),dev96=dev96Pilot();
 for(const row of boundaries.rows.filter(r=>!r.passed))failures.push({kind:"reference_boundary",...row});
+let boundaryEvidence=null;
+try{boundaryEvidence=boundaryEvidenceChecks();}
+catch(e){failures.push({kind:"boundary_evidence_selfcheck",error:String(e?.message??e)});}
 for(const row of dev96.rows.filter(r=>["error","mismatch"].includes(r.status)))failures.push({kind:"dev96_projection",...row});
 // Frozen development projection scope, separately enumerated from the renderer.
 // A new mapping or changed dataset requires an explicit reviewed scope update.
@@ -357,6 +361,7 @@ const report={
   mutated:{total:COUNT,passed:mutantPass,unique_mutants:mutationSeen.size,unique_valid_bases:baseSeen.size,distinct_mutants_ignoring_anchor_names:mutationShapes.size,
     oracle:"predetermined invalid edit, lexical/syntax classification and runtime rejection reason",cases_sha256:mutationHash.digest("hex"),families:mutationStats},
   independent_abstract_syntax:syntaxCounts,independent_typed_parser:typedCounts,reference_boundaries:boundaries,
+  boundary_evidence_checks:boundaryEvidence,
   dev96_structural_pilot:dev96,failures,
   comparative_superiority:"not_evaluated",independent_holdout:"not_accessed",
   limitations:[
